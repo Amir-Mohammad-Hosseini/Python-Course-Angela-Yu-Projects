@@ -43,14 +43,14 @@ def check_paid_money(recieved_money , drink_cost,user_ingredients , selected_ite
 
 def coffe_machine():
     collected_money = 0
-    is_order_continue = True
-    while is_order_continue:
+    order_continue = True
+    while order_continue:
         user_prompt = input("What would you like? (espresso/latte/cappuccino):").strip().lower()
 
         if user_prompt == "report":
             show_report(collected_money)
         elif user_prompt == "off":
-            is_order_continue = False
+            order_continue = False
         else :
             user_selected_item = MENU[user_prompt]
 

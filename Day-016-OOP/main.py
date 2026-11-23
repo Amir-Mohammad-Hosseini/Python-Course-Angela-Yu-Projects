@@ -1,24 +1,28 @@
-# from turtle import Turtle, Screen
-#
-# timmy = Turtle()
-# print(timmy)
-# timmy.shape("turtle")
-# timmy.color("green")
-# timmy.forward(100)
-# timmy.left(90)
-# timmy.forward(100)
-#
-# screen = Screen()
-# print(screen.canvheight)
-# screen.exitonclick()
+from menu import Menu , MenuItem
+from  money_machine import MoneyMachine
+from coffee_maker import CoffeeMaker
 
-from prettytable import PrettyTable
+menu = Menu()
+money_machine = MoneyMachine()
+coffee_maker = CoffeeMaker()
 
-table = PrettyTable()
+is_on = True
 
-table.add_column("Pokemon Name", ["Pikachu","Squirtle","Charmander"])
-table.add_column("Type", ["Electric","Water","Fire"])
 
-table.align = "l"
+coffee_maker.report()
+money_machine.report()
 
-print(table)
+while is_on:
+    options = menu.get_items()
+    user_order = input(f"What would you like? ({options}):").strip().lower()
+    if user_order == "off":
+        is_on = False
+    elif user_order == "report":
+        coffee_maker.report()
+        money_machine.report()
+    else:
+        drink = menu.find_drink(user_order)
+        is_resource_enough = coffee_maker.is_resource_sufficient(drink)
+        is_money_enough = money_machine.make_payment(drink.cost)
+        if is_resource_enough and is_money_enough:
+            coffee_maker.make_coffee(drink)
